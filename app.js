@@ -438,8 +438,23 @@
 
   document.getElementById('clearGdocBtn').addEventListener('click', () => {
     gdocViewerArea.innerHTML = '';
-    gdocStatus.textContent = 'Preview ditutup. Tempel link Google Docs lain kapan saja.';
+    gdocStatus.textContent = 'Preview ditutup. Tempel link Google Docs atau klik Preview PDF Interaktif kapan saja.';
   });
+
+  const viewPdfInlineBtn = document.getElementById('viewPdfInlineBtn');
+  if (viewPdfInlineBtn) {
+    viewPdfInlineBtn.addEventListener('click', () => {
+      gdocStatus.innerHTML = '<span style="color:var(--primary);">📕 Menampilkan <strong>Playbook-GoldenPrime-B2B.pdf</strong> — Kolom & checklist di dalam PDF ini bisa langsung diisi/dicentang!</span>';
+      gdocViewerArea.innerHTML = `<iframe class="doc-preview-frame" src="assets/Playbook-GoldenPrime-B2B.pdf#toolbar=1" title="Interactive Playbook PDF Preview"></iframe>`;
+    });
+  }
+
+  const printCustomPdfBtn = document.getElementById('printCustomPdfBtn');
+  if (printCustomPdfBtn) {
+    printCustomPdfBtn.addEventListener('click', () => {
+      window.print();
+    });
+  }
 
   // Auto-load saved or default GoldenPrime Google Doc on startup
   const savedDoc = localStorage.getItem('omc_last_gdoc');

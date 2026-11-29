@@ -1110,3 +1110,19 @@ footer {
     display: none;
   }
 }
+
+@media print {
+  .navbar, .scroll-progress, .btn, .btn-group, .input-row, .preset-row, .tabs {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  section {
+    padding: 20px 0;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
