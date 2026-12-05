@@ -324,6 +324,171 @@
     });
   }
 
+  // 4b. Singapore One-Man Company Insights
+  const sg = data.singapore;
+  const formatSgd = (num) => 'S$' + Math.round(num).toLocaleString('id-ID');
+  let sgRevenueView = 'pct';
+  let sgActiveBand = sg.revenueBands[sg.revenueBands.length - 1].id;
+  let sgWho = 'foreign';
+  let sgFitId = sg.fit[0].id;
+
+  function renderSingaporeStatic() {
+    document.getElementById('sgAsOf').textContent = '📅 ' + sg.asOf;
+    document.getElementById('sgStats').innerHTML = sg.stats
+      .map((s) => `<div class="sg-stat"><div class="val">${s.val}</div><div class="lbl">${s.lbl}</div><div class="note">${s.note}</div></div>`)
+      .join('');
+
+    document.getElementById('sgSectors').innerHTML = sg.sectors
+      .map((s, i) => `<div class="sg-sector ${i === 0 ? 'top' : ''}">
+          <div class="sg-sector-head"><strong>${i + 1}. ${s.name}</strong>${s.pct ? `<span class="pill sky" style="margin:0;">${s.pct}%</span>` : ''}</div>
+          <span>${s.examples}</span>
+        </div>`)
+      .join('');
+    document.getElementById('sgFacts').innerHTML = sg.founderFacts.map((f) => `<li>${f}</li>`).join('');
+
+    const factors = document.getElementById('sgFactors');
+    factors.innerHTML = sg.successFactors
+      .map((f, i) => `<div class="sg-acc-item ${i === 0 ? 'open' : ''}">
+          <button class="sg-acc-head" aria-expanded="${i === 0}"><span>${f.icon} <strong>${i + 1}. ${f.title}</strong></span><span class="sg-acc-icon">＋</span></button>
+          <div class="sg-acc-body"><p>${f.body}</p><div class="sg-apply">💡 <strong>Untukmu:</strong> ${f.apply}</div></div>
+        </div>`)
+      .join('');
+    factors.querySelectorAll('.sg-acc-head').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const open = item.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+      });
+    });
+
+    const sgBadge = { yes: ['emerald', '✅ Berbasis Singapura'], partial: ['amber', '⚠️ Pernah di Singapura'], no: ['', 'ℹ️ Bukan Singapura'] };
+    document.getElementById('sgExamples').innerHTML = sg.examples
+      .map((e) => `<div class="card sg-example">
+          <span class="pill ${sgBadge[e.sg][0]}" style="margin-bottom:8px;">${sgBadge[e.sg][1]}</span>
+          <h4>${e.name} <span class="sg-muted">• ${e.company}</span></h4>
+          <p class="sg-muted">${e.what}</p>
+          <div class="sg-metric">${e.metric}</div>
+          <p class="sg-quote">“${e.quote}”</p>
+        </div>`)
+      .join('');
+
+    document.getElementById('sgActions').innerHTML = sg.actions.map((a) => `<li>${a}</li>`).join('');
+    document.getElementById('sgSources').innerHTML = sg.sources
+      .map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.label}</a></li>`)
+      .join('');
+
+    document.querySelectorAll('#sgRevenueToggle .mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sgRevenueView = btn.dataset.view;
+        document.querySelectorAll('#sgRevenueToggle .mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderSgRevenue();
+      });
+    });
+    document.querySelectorAll('#sgResidentToggle .mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sgWho = btn.dataset.who;
+        document.querySelectorAll('#sgResidentToggle .mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderSgEnablers();
+      });
+    });
+    document.getElementById('sgTaxIn').addEventListener('input', renderSgTax);
+  }
+
+  function renderSgRevenue() {
+    const max = Math.max(...sg.revenueBands.map((b) => b.pct));
+    const bars = document.getElementById('sgBars');
+    bars.innerHTML = sg.revenueBands
+      .map((b) => {
+        const value = sgRevenueView === 'pct' ? b.display : '~' + (Math.round((sg.totalCompanies * b.pct) / 100 / 100) * 100).toLocaleString('id-ID') + ' perusahaan';
+        const width = Math.max((b.pct / max) * 100, 4);
+        return `<button class="sg-bar-row ${b.id === sgActiveBand ? 'active' : ''}" data-id="${b.id}">
+            <span class="sg-bar-label">${b.label}</span>
+            <span class="sg-bar-track"><span class="sg-bar-fill" style="width:${width}%; background:${b.color};"></span></span>
+            <span class="sg-bar-val">${value}</span>
+          </button>`;
+      })
+      .join('');
+    const band = sg.revenueBands.find((b) => b.id === sgActiveBand);
+    document.getElementById('sgInsight').innerHTML = `<strong style="color:${band.color};">${band.label}:</strong> ${band.insight}`;
+    bars.querySelectorAll('.sg-bar-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        sgActiveBand = row.dataset.id;
+        renderSgRevenue();
+      });
+    });
+  }
+
+  function renderSgEnablers() {
+    const col = sgWho === 'foreign' ? 'Untuk warga asing' : 'Untuk warga lokal';
+    document.getElementById('sgEnablers').innerHTML = `
+      <thead><tr><th>Fasilitas</th><th>Biaya / Nilai</th><th>${col}</th></tr></thead>
+      <tbody>${sg.enablers
+        .map((e) => {
+          const val = sgWho === 'foreign' ? e.foreign : e.local;
+          const ok = /^(Bisa|Berlaku)/.test(val);
+          return `<tr><td><strong>${e.item}</strong></td><td>${e.cost}</td><td><span class="sg-status ${ok ? 'ok' : 'warn'}">${ok ? '✅' : '⚠️'} ${val}</span></td></tr>`;
+        })
+        .join('')}</tbody>`;
+  }
+
+  function sgStartupTax(profit) {
+    const first = Math.min(profit, 100000);
+    const second = Math.min(Math.max(profit - 100000, 0), 100000);
+    const exempt = first * 0.75 + second * 0.5;
+    return Math.max(profit - exempt, 0) * 0.17;
+  }
+
+  function renderSgTax() {
+    const profit = Number(document.getElementById('sgTaxIn').value);
+    const tax = sgStartupTax(profit);
+    const normal = profit * 0.17;
+    document.getElementById('sgTaxLbl').textContent = formatSgd(profit);
+    document.getElementById('sgTaxOut').innerHTML = `
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="val">${formatSgd(tax)}</div><div class="lbl">Pajak dengan exemption</div></div>
+        <div class="kpi-box"><div class="val">${((tax / profit) * 100).toFixed(2).replace('.', ',')}%</div><div class="lbl">Tarif efektif</div></div>
+        <div class="kpi-box"><div class="val" style="color:var(--emerald);">${formatSgd(normal - tax)}</div><div class="lbl">Hemat vs tarif 17% penuh</div></div>
+      </div>`;
+  }
+
+  function renderSgFit() {
+    const tabs = document.getElementById('sgFitTabs');
+    tabs.innerHTML = sg.fit
+      .map((f) => `<button class="tab-btn ${f.id === sgFitId ? 'active' : ''}" data-id="${f.id}">${f.label}</button>`)
+      .join('');
+    const f = sg.fit.find((x) => x.id === sgFitId);
+    const total = f.scores.reduce((a, b) => a + b, 0);
+    const maxScore = f.scores.length * 2;
+    const icon = ['❌', '🟡', '✅'];
+    document.getElementById('sgFitContent').innerHTML = `
+      <div class="sg-fit-score">
+        <div class="sg-fit-meter"><span style="width:${(total / maxScore) * 100}%"></span></div>
+        <strong>${total} / ${maxScore} cocok</strong>
+      </div>
+      <div class="sg-fit-list">
+        ${sg.fitCriteria
+          .map((c, i) => `<div class="sg-fit-row s${f.scores[i]}"><span>${icon[f.scores[i]]} <strong>${c}</strong></span><span class="sg-muted">${f.notes[i]}</span></div>`)
+          .join('')}
+      </div>
+      <div class="sg-verdict">🧭 ${f.verdict}</div>
+      <p class="sg-footnote">Penilaian ini adalah tafsiran dari pola riset, bukan data resmi.</p>`;
+    tabs.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sgFitId = btn.dataset.id;
+        renderSgFit();
+      });
+    });
+  }
+
+  function renderSingapore() {
+    if (!sg || !document.getElementById('singapura')) return;
+    renderSingaporeStatic();
+    renderSgRevenue();
+    renderSgEnablers();
+    renderSgTax();
+    renderSgFit();
+  }
+
   // 5. 30-Day Roadmap with localStorage
   const STORAGE_KEY = 'omc_roadmap_v1';
   let checkedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -540,6 +705,7 @@
   renderModels();
   renderCases();
   renderCalculator();
+  renderSingapore();
   renderRoadmap();
   renderTemplate();
 })();

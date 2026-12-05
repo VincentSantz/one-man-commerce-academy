@@ -332,4 +332,101 @@ window.ACADEMY_DATA = {
       `
     }
   }
+  ,
+
+  singapore: {
+    asOf: 'Data 2024 • dirilis 24 Nov 2026 (METI / SingStat)',
+    stats: [
+      { val: '89.800', lbl: 'Perusahaan milik 1 orang', note: 'Tidak termasuk sole proprietor & freelancer' },
+      { val: '+55%', lbl: 'Pertumbuhan dalam 10 tahun', note: 'Jumlah one-person company' },
+      { val: '25%', lbl: 'Dari perusahaan milik lokal', note: '1 dari 4 perusahaan lokal dijalankan 1 orang' },
+      { val: 'S$3,85 M', lbl: 'Total pendapatan per tahun', note: 'Naik 81% dalam 10 tahun' }
+    ],
+    totalCompanies: 89800,
+    revenueBands: [
+      { id: 'b1', label: '< S$100rb', pct: 66, display: '≈ 2/3', color: '#94a3b8',
+        insight: 'Mayoritas one-man company masih kecil. Wajar: banyak yang menjual jam kerja (konsultasi per proyek) sehingga pendapatan mentok di kapasitas waktu 1 orang.' },
+      { id: 'b2', label: 'S$100rb – 500rb', pct: 26, display: '26%', color: '#0284c7',
+        insight: 'Lapisan "sehat": cukup untuk hidup nyaman di Singapura. Biasanya sudah punya klien tetap atau paket bulanan.' },
+      { id: 'b3', label: 'S$500rb – 1 jt', pct: 5, display: '5%', color: '#4f46e5',
+        insight: 'Mulai jarang. Di level ini founder biasanya sudah memakai sistem, otomasi, atau mitra outsourcing untuk pekerjaan berulang.' },
+      { id: 'b4', label: '> S$1 jt', pct: 3.4, display: '3,4% (~3.100)', color: '#d97706',
+        insight: 'Sekitar 3.100 perusahaan satu orang menembus S$1 juta/tahun, jumlahnya naik 2x lipat. Polanya: niche B2B, banyak klien, dan pendapatan berulang, bukan jam-jaman.' }
+    ],
+    sectors: [
+      { name: 'Jasa profesional', pct: 20, examples: 'Konsultan manajemen, desain interior, desain grafis' },
+      { name: 'Wholesale & retail', pct: null, examples: 'Perdagangan grosir dan eceran' },
+      { name: 'Konstruksi', pct: null, examples: 'Kontraktor dan jasa terkait' },
+      { name: 'IT', pct: null, examples: 'Software, konsultan teknologi' }
+    ],
+    founderFacts: [
+      'Hampir separuh pemilik berusia 50+ tahun (banyak yang pindah dari karier korporat).',
+      'Banyak pemilik adalah lulusan universitas yang menjual keahlian.',
+      'Pendaftaran sole proprietor baru 2025: 18.199, tertinggi sejak 2021.'
+    ],
+    successFactors: [
+      { icon: '🎯', title: 'Niche sempit B2B + pendapatan berulang',
+        body: 'Yang sukses tidak menjual ke "semua orang". Mereka memilih satu jenis klien bisnis dan menjual paket bulanan/langganan, sehingga pendapatan bulan depan sudah terlihat hari ini.',
+        apply: 'Website klinik + care plan bulanan sudah persis pola ini.' },
+      { icon: '⚖️', title: '50% membangun, 50% marketing',
+        body: 'Kesalahan paling umum founder solo adalah terus membangun produk tanpa ada yang tahu. Pemenang membagi waktu kira-kira setengah untuk produk, setengah untuk menjual dan konten.',
+        apply: 'Setengah waktu untuk menyiapkan sistem agen AI, setengah untuk outreach ke calon klien.' },
+      { icon: '📢', title: 'Build in public & punya audiens sendiri',
+        body: 'Membagikan proses, angka, dan pelajaran secara terbuka membangun kepercayaan dan menarik klien tanpa iklan. Contoh founder indie (Bannerbear, TypingMind) tumbuh lewat audiens sendiri.',
+        apply: 'Posting studi kasus tiap website yang selesai (sebelum/sesudah, hasil booking).' },
+      { icon: '🔌', title: 'Masuk ke alur kerja klien, bukan jual jam',
+        body: 'Produk yang dipakai setiap hari oleh klien (API, otomasi, sistem booking) sulit dihentikan dan bisa diskalakan. Menjual jam kerja membatasi pendapatan pada kapasitas 1 orang.',
+        apply: 'Tambahkan booking online, WhatsApp, dan laporan bulanan sehingga website jadi alat kerja klinik.' },
+      { icon: '🧠', title: 'Waspadai burnout, kesepian, celah keahlian',
+        body: 'Risiko terbesar justru di founder-nya. Yang bertahan punya mentor atau komunitas. Kata Arnaud Rubeck (ChaseFlow): dengan AI, hambatan utamanya bukan lagi kemampuan, tapi memilih prioritas.',
+        apply: 'Batasi fokus: satu niche, satu penawaran, satu kanal outreach dulu.' }
+    ],
+    examples: [
+      { name: 'Arnaud Rubeck', company: 'ChaseFlow', what: 'Fintech AI-native, inkubator SMU', metric: 'Tahap awal', sg: 'yes',
+        quote: 'Dengan AI, hambatan utama adalah memilih prioritas.' },
+      { name: 'Jon Yongfook', company: 'Bannerbear', what: 'API pembuat gambar otomatis', metric: '~US$50rb+ MRR', sg: 'partial',
+        quote: 'Dulu bekerja di Singapura sebelum jadi founder solo.' },
+      { name: 'Tony Dinh', company: 'TypingMind', what: 'Antarmuka chat AI', metric: '~US$45rb / bulan', sg: 'no',
+        quote: 'Berbasis di Vietnam, contoh pola regional.' }
+    ],
+    enablers: [
+      { item: 'Daftar sole proprietor (ACRA)', cost: '~S$115', local: 'Bisa langsung', foreign: 'Cek syarat ACRA' },
+      { item: 'Daftar Pte Ltd', cost: '~S$315 tahun pertama', local: 'Bisa langsung', foreign: 'Wajib 1 direktur residen: perlu nominee director atau EntrePass' },
+      { item: 'Pajak perusahaan', cost: '17% (efektif ~4,25% untuk S$100rb pertama, 3 tahun awal)', local: 'Berlaku (start-up exemption)', foreign: 'Berlaku jika Pte Ltd memenuhi syarat' },
+      { item: 'Grant Startup SG Founder', cost: 'S$20rb – 50rb', local: 'Bisa diajukan', foreign: 'Umumnya untuk lokal' },
+      { item: 'Grant PSG & EDG', cost: 'Subsidi tool & pengembangan', local: 'Bisa diajukan', foreign: 'Umumnya untuk lokal' }
+    ],
+    fitCriteria: [
+      'Niche sempit B2B',
+      'Pendapatan berulang (bulanan)',
+      'Masuk alur kerja klien',
+      'Ringan dijalankan sendiri (tanpa stok/logistik)',
+      'Mudah di-build in public'
+    ],
+    fit: [
+      { id: 'clinic', label: '🦷 Website Klinik Bangkok',
+        scores: [2, 2, 2, 2, 2],
+        notes: ['Klinik kecantikan & gigi', 'Care plan ฿1.490–4.990/bulan', 'Booking, WhatsApp, SEO', 'Semua digital, dikerjakan agen AI', 'Studi kasus sebelum/sesudah'],
+        verdict: 'Cocok dengan pola pemenang di Singapura. Jadikan ini fokus utama.' },
+      { id: 'goldenprime', label: '🍗 GoldenPrime B2B',
+        scores: [2, 1, 1, 0, 1],
+        notes: ['Kafe, cloud kitchen, katering', 'Langganan kg/bulan, tapi per order', 'Bahan baku, bukan sistem', 'Stok, logistik, sertifikasi', 'Bisa, tapi konten lebih sulit'],
+        verdict: 'Lebih berat untuk 1 orang. Kalau dijalankan, outsource produksi dan logistik sepenuhnya.' }
+    ],
+    actions: [
+      'Fokus ke model B2B niche dengan paket bulanan (website klinik).',
+      'Bagi waktu: setengah membangun sistem agen AI, setengah outreach.',
+      'Jangan buat entitas Singapura dulu: syarat direktur residen dan grant untuk lokal membuatnya belum sepadan.',
+      'GoldenPrime: kalau lanjut, serahkan produksi dan logistik ke mitra.'
+    ],
+    sources: [
+      { label: 'Vulcan Post: Singaporeans generating $1M a year double in number', url: 'https://vulcanpost.com/914564/singaporeans-generating-1m-a-year-double-in-number-solopreneurship-rise/' },
+      { label: 'VnExpress: Singapore one-person business number rises 55% in 10 years', url: 'https://e.vnexpress.net/news/business/companies/singapore-s-one-person-business-number-rises-55-in-10-years-5148661.html' },
+      { label: 'The Straits Times via SMU: So, you want to be a solopreneur (PDF)', url: 'https://news.smu.edu.sg/sites/news.smu.edu.sg/files/smu/news_room/20260711_ST_pB2_So,%20you%20want%20to%20be%20a%20solopreneur.%20AI%20helps%20but%20here%E2%80%99s%20what%20you%20need%20to%20know.pdf' },
+      { label: 'YOU.co: Sole proprietorship vs Pte Ltd', url: 'https://www.you.co/biz/blog/sole-proprietorship-vs-pte-ltd/' },
+      { label: 'SBO.sg: Singapore startup grants 2026', url: 'https://sbo.sg/business/grants-schemes/singapore-startup-grants-2026/' },
+      { label: 'Supabird: Jon Yongfook (Bannerbear)', url: 'https://supabird.io/articles/jon-yongfook-s-wild-ride-from-corporate-burnout-to-75k-mrr' },
+      { label: 'Starter Story: TypingMind breakdown', url: 'https://starterstory.com/typingmind-breakdown' }
+    ]
+  }
 };

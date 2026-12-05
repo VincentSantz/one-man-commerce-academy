@@ -1126,3 +1126,83 @@ footer {
     break-inside: avoid;
   }
 }
+
+/* Singapore One-Man Company Insights */
+.sg-section { background: linear-gradient(180deg, var(--sky-light), var(--bg)); border-top: 1px solid var(--border); }
+.sg-asof { margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+.sg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+.sg-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.sg-stat .val { font-size: 1.9rem; font-weight: 800; color: var(--sky); line-height: 1.2; }
+.sg-stat .lbl { font-weight: 700; margin-top: 4px; }
+.sg-stat .note { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+.sg-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; margin-bottom: 28px; align-items: start; }
+.sg-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sg-hint { font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 12px; }
+.sg-footnote { font-size: 0.75rem; color: var(--text-muted); margin-top: 12px; }
+.sg-muted { color: var(--text-muted); font-weight: 500; font-size: 0.9rem; }
+.sg-subtitle { margin: 12px 0 14px; }
+.sg-bars { display: flex; flex-direction: column; gap: 8px; }
+.sg-bar-row { display: grid; grid-template-columns: 120px 1fr 150px; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--radius-sm); background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; transition: background 0.2s, border-color 0.2s; }
+.sg-bar-row:hover { background: var(--surface-alt); }
+.sg-bar-row.active { background: var(--sky-light); border-color: var(--sky); }
+.sg-bar-label { font-size: 0.85rem; font-weight: 700; }
+.sg-bar-track { height: 16px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; }
+.sg-bar-fill { display: block; height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+.sg-bar-val { font-size: 0.85rem; font-weight: 700; text-align: right; font-family: 'JetBrains Mono', monospace; }
+.sg-insight { margin-top: 14px; padding: 14px; background: var(--surface-alt); border-radius: var(--radius-sm); font-size: 0.9rem; }
+.sg-sectors { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 16px; }
+.sg-sector { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-muted); }
+.sg-sector.top { border-color: var(--sky); background: var(--sky-light); }
+.sg-sector-head { display: flex; justify-content: space-between; align-items: center; color: var(--text); margin-bottom: 2px; }
+.sg-facts { padding-left: 18px; font-size: 0.88rem; color: var(--text-muted); }
+.sg-facts li { margin-bottom: 6px; }
+.sg-accordion { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.sg-acc-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.sg-acc-item.open { border-color: var(--primary); box-shadow: var(--shadow); }
+.sg-acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; background: none; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sg-acc-icon { font-weight: 800; color: var(--primary); transition: transform 0.2s; }
+.sg-acc-item.open .sg-acc-icon { transform: rotate(45deg); }
+.sg-acc-body { display: none; padding: 0 18px 16px; font-size: 0.92rem; color: var(--text-muted); }
+.sg-acc-item.open .sg-acc-body { display: block; }
+.sg-apply { margin-top: 10px; padding: 10px 12px; background: var(--emerald-light); color: var(--text); border-radius: 10px; }
+.sg-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+.sg-example h4 { margin-bottom: 2px; }
+.sg-metric { font-size: 1.3rem; font-weight: 800; color: var(--gold); margin: 10px 0 6px; }
+.sg-quote { font-style: italic; font-size: 0.88rem; color: var(--text-muted); }
+.sg-table-wrap { overflow-x: auto; }
+.sg-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.sg-table th { text-align: left; padding: 8px 10px; background: var(--surface-alt); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); }
+.sg-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sg-status { display: inline-block; padding: 3px 8px; border-radius: 8px; font-weight: 600; }
+.sg-status.ok { background: var(--emerald-light); color: var(--emerald); }
+.sg-status.warn { background: var(--gold-light); color: var(--gold); }
+.sg-fit-score { display: flex; align-items: center; gap: 14px; margin: 16px 0; }
+.sg-fit-meter { flex: 1; height: 12px; background: var(--surface-alt); border-radius: 99px; overflow: hidden; }
+.sg-fit-meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-bright), var(--emerald)); border-radius: 99px; transition: width 0.5s ease; }
+.sg-fit-list { display: flex; flex-direction: column; gap: 8px; }
+.sg-fit-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; }
+.sg-fit-row.s2 { background: var(--emerald-light); }
+.sg-fit-row.s1 { background: var(--gold-light); }
+.sg-fit-row.s0 { background: var(--rose-light); }
+.sg-verdict { margin-top: 14px; padding: 14px; border-left: 4px solid var(--primary); background: var(--primary-light); border-radius: 8px; font-weight: 600; }
+.sg-actions { margin: 28px 0 18px; }
+.sg-actions ol { padding-left: 20px; margin-top: 10px; }
+.sg-actions li { margin-bottom: 8px; }
+.sg-sources summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.sg-sources ul { padding-left: 20px; font-size: 0.85rem; }
+.sg-sources li { margin-bottom: 6px; }
+.sg-sources a { color: var(--primary); word-break: break-word; }
+
+@media (max-width: 960px) {
+  .sg-stats { grid-template-columns: repeat(2, 1fr); }
+  .sg-grid, .sg-examples { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .sg-stats { grid-template-columns: 1fr; }
+  .sg-bar-row { grid-template-columns: 1fr; gap: 4px; }
+  .sg-bar-val { text-align: left; }
+}
+@media print {
+  .sg-acc-body { display: block !important; }
+  .sg-sources ul { display: block; }
+}

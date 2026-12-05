@@ -29,6 +29,7 @@
         <a href="#model">4 Model</a>
         <a href="#contoh">Studi Kasus</a>
         <a href="#kalkulator">Kalkulator</a>
+        <a href="#singapura">Singapura</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#gdocs" class="nav-cta">📄 Google Docs Hub</a>
       </nav>
@@ -278,6 +279,88 @@
 
         <div class="card" id="calcOutput"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Section 4b: Singapore One-Man Company Insights -->
+  <section id="singapura" class="sg-section">
+    <div class="container reveal">
+      <div class="section-header">
+        <span class="pill sky">🇸🇬 Riset Pasar • Singapura</span>
+        <h2>Belajar dari 89.800 One-Man Company di Singapura</h2>
+        <p class="lead">Jumlah perusahaan satu orang di Singapura naik pesat. Yang paling sukses punya pola sama: <strong>menjual keahlian B2B ke banyak klien dengan pendapatan berulang.</strong></p>
+        <div class="sg-asof" id="sgAsOf"></div>
+      </div>
+
+      <div class="sg-stats" id="sgStats"></div>
+
+      <div class="sg-grid">
+        <div class="card">
+          <div class="sg-card-head">
+            <h3>💵 Sebaran Pendapatan per Tahun</h3>
+            <div class="mode-toggle" id="sgRevenueToggle">
+              <button class="mode-btn active" data-view="pct">% Perusahaan</button>
+              <button class="mode-btn" data-view="count">Jumlah</button>
+            </div>
+          </div>
+          <p class="sg-hint">Klik salah satu batang untuk melihat artinya 👇</p>
+          <div class="sg-bars" id="sgBars"></div>
+          <div class="sg-insight" id="sgInsight"></div>
+          <p class="sg-footnote">Angka dibulatkan, jumlah perusahaan adalah perkiraan dari total 89.800.</p>
+        </div>
+
+        <div class="card">
+          <h3>🏢 Sektor & Profil Pemilik</h3>
+          <div class="sg-sectors" id="sgSectors"></div>
+          <ul class="sg-facts" id="sgFacts"></ul>
+        </div>
+      </div>
+
+      <h3 class="sg-subtitle">🔑 5 Faktor Sukses (klik untuk buka)</h3>
+      <div class="sg-accordion" id="sgFactors"></div>
+
+      <h3 class="sg-subtitle">👤 Contoh Founder Solo</h3>
+      <div class="sg-examples" id="sgExamples"></div>
+
+      <div class="sg-grid">
+        <div class="card">
+          <h3>🏛️ Fasilitas & Syarat di Singapura</h3>
+          <div class="mode-toggle" id="sgResidentToggle" style="margin:10px 0 14px;">
+            <button class="mode-btn active" data-who="foreign">Saya warga asing</button>
+            <button class="mode-btn" data-who="local">Saya warga lokal</button>
+          </div>
+          <div class="sg-table-wrap">
+            <table class="sg-table" id="sgEnablers"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🧾 Simulasi Pajak Start-up (3 Tahun Awal)</h3>
+          <p class="sg-hint">Geser laba kena pajak Pte Ltd per tahun:</p>
+          <div class="slider-row">
+            <div class="slider-label"><span>Laba kena pajak</span><span id="sgTaxLbl">S$100.000</span></div>
+            <input type="range" id="sgTaxIn" min="10000" max="500000" step="10000" value="100000" />
+          </div>
+          <div id="sgTaxOut"></div>
+          <p class="sg-footnote">Perkiraan kasar: tarif 17%, start-up exemption 75% untuk S$100rb pertama dan 50% untuk S$100rb berikutnya. Belum termasuk rebate atau syarat lain. Cek ke IRAS atau akuntan.</p>
+        </div>
+      </div>
+
+      <h3 class="sg-subtitle">🧭 Pelajaran untuk Bisnismu: Seberapa Cocok dengan Pola Pemenang?</h3>
+      <div class="card">
+        <div class="tabs" id="sgFitTabs"></div>
+        <div id="sgFitContent"></div>
+      </div>
+
+      <div class="sg-actions card">
+        <h3>✅ Langkah yang Disarankan</h3>
+        <ol id="sgActions"></ol>
+      </div>
+
+      <details class="sg-sources">
+        <summary>📚 Sumber riset (7)</summary>
+        <ul id="sgSources"></ul>
+      </details>
     </div>
   </section>
 
